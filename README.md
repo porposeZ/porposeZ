@@ -1,50 +1,19 @@
-## Hi there 👋
+# Denis · Web projects
 
-# Денис — Web-разработчик
+I build websites and web applications with ChatGPT and Codex. My work includes clarifying requirements, reviewing the interface, testing user flows and iterating on feedback.
 
-Я — разработчик, который умеет доводить проекты до работающего результата: от идеи и архитектуры до деплоя, поддержки и итераций. Силен в написании веб-приложений **с нуля**.
+[Portfolio and demos → klimdev.ru](https://klimdev.ru)
 
----
+## Selected work
 
-## Чем занимаюсь
+- **[EPOCH](https://epochrussia.store/)** — a clothing-store project for a client, with a catalog, cart and inventory administration. Built and revised around the owner's requirements.
+- **[Website portfolio](https://klimdev.ru)** — ten demo sites exploring different layouts, interactions and mobile presentation. These are personal demos, not ten client commissions.
+- **Content Factory** — a personal automation prototype for researching topics, reviewing scripts and producing a video preview. It is a work in progress, not an autonomous publishing service.
 
-- **Web-разработка**: фронтенд + бэкенд на современном стеке, интеграции, авторизация, аналитика, продакшен-конфиги.
+## Tools
 
----
+I use ChatGPT and Codex throughout development. Technologies used in my projects include React, Next.js, TypeScript, Tailwind CSS, Prisma and PostgreSQL.
 
-## Что уже сделал 
+## Work
 
-### Web-проекты
-- Делаю приложения на **Next.js / TypeScript** с продуманной структурой, окружениями и интеграциями.
-- Интеграции платежей (T-Bank/эквайринг-логика), работа с БД (Prisma/PostgreSQL), деплой-подход через env-конфиги.
-
----
-
-## Чем занимаюсь сейчас
-
-- Развиваю web-направление: чистая архитектура в Next.js, безопасность (в т.ч. mTLS/интеграции), работа с базой и окружениями.
-- Подтягиваю инженерную дисциплину: тестирование, диагностика, документация, повторяемые деплои.
-- Углубляюсь в TypeScript и закрепляю теоретические знания.
-
----
-
-## Стек (то, с чем реально работаю)
-
-**Web:** Next.js, React, TypeScript, TailwindCSS, Prisma, PostgreSQL, Docker, CI/CD-подход через окружения  
-**Backend/Интеграции:** REST, вебхуки, платежные интеграции, auth-потоки, конфигурации/секреты  
-**Инструменты:** Linux, Git/GitHub, VS Code
-
----
-
-## Открыт к задачам
-
-- Web-разработка frontend/backend
-- Интеграции / автоматизация / инфраструктурные штуки
-- Игровые сервера и всё, что связано с поддержкой/масштабированием
-
----
-
-## Контакт
-
-Проще всего: через контакты в профиле.
-
+Interested in remote website builds, redesigns and practical automation projects, including contract and part-time work.
