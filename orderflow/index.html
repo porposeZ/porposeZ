@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OrderFlow | Integration replay</title>
+  <meta name="description" content="Inspect how an order integration handles duplicates, temporary failures and out-of-order events.">
+  <link rel="stylesheet" href="style.css">
+  <script src="orderflow.js" defer></script>
+  <script src="ui.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow"><span aria-hidden="true">▰</span> ORDERFLOW / INTEGRATION REPLAY</p>
+      <h1>One order.<br>Four delivery scenarios.</h1>
+      <p>Watch a simulated order integration handle duplicate events, failed writes and messages that arrive in the wrong order.</p>
+      <p class="boundary">OFFLINE DEMO · SYNTHETIC DATA · NO ACCOUNT</p>
+    </header>
+    <section aria-labelledby="scenario-heading">
+      <h2 id="scenario-heading">01 / Choose a scenario</h2>
+      <div id="scenarios" class="choices" aria-label="Select a scenario"></div>
+      <p id="description" class="description"></p>
+    </section>
+    <section aria-labelledby="result-heading" class="result">
+      <div class="result-head">
+        <h2 id="result-heading">02 / Order outcome</h2>
+        <p><code id="order"></code> <strong id="status"></strong></p>
+      </div>
+      <dl id="metrics"></dl>
+      <p id="announcement" class="sr-only" aria-live="polite"></p>
+    </section>
+    <section aria-labelledby="timeline-heading">
+      <h2 id="timeline-heading">03 / Event timeline</h2>
+      <ol id="timeline" class="timeline"></ol>
+      <details>
+        <summary>Inspect the synthetic input</summary>
+        <pre id="payload"></pre>
+      </details>
+    </section>
+    <footer>Reset on each replay. All state lives in browser memory. No real API, payments or customer data.</footer>
+    <noscript>Enable JavaScript to run the offline simulation.</noscript>
+  </main>
+</body>
+</html>

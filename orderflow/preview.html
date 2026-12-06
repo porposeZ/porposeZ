@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OrderFlow | Integration replay</title>
+  <meta name="description" content="Inspect how an order integration handles duplicates, temporary failures and out-of-order events.">
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #0c1516; --panel: #132123; --rule: #365053; --ink: #e9f3ea;
+  --muted: #a7bcb8; --mint: #aaf0be; --coal: #0e2218; --amber: #ffe09a; --rose: #ffabae;
+  font-family: system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; color: var(--ink); background: radial-gradient(ellipse at 70% 0, #213a34 0%, var(--bg) 42%); min-height: 100vh }
+main { width: min(57rem, 100% - 2.5rem); margin: auto; padding: 3.4rem 0 2rem }
+header { border-bottom: 1px solid var(--rule); padding-bottom: 1.65rem; margin-bottom: 1.65rem }
+h1 { font-size: clamp(2.35rem, 6vw, 4.7rem); line-height: .99; letter-spacing: -.06em; margin: .5em 0 .4em }
+header p:not([class]) { max-width: 39rem; color: var(--muted); line-height: 1.55 }
+.eyebrow, .boundary, h2, code, button small, .tag, footer { font-family: ui-monospace, SFMono-Regular, Menlo, monospace }
+.eyebrow { color: var(--mint); font-weight: 700; font-size: .86rem; letter-spacing: .13em }
+.boundary { font-size: .72rem; color: var(--muted); letter-spacing: .1em; margin: 1.1rem 0 0 }
+section { margin-bottom: 1.75rem }
+h2 { font-size: .92rem; color: var(--mint); text-transform: uppercase; margin: 0 0 .95rem; letter-spacing: .07em }
+.choices, dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem }
+button { min-height: 4.1rem; text-align: left; font: inherit; font-weight: 650; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: .6rem; padding: .65rem .8rem; cursor: pointer }
+button small { display: block; opacity: .8; margin-bottom: .15rem }
+button[aria-pressed="true"] { color: var(--coal); background: var(--mint); border-color: var(--mint) }
+button:hover:not([aria-pressed="true"]) { border-color: var(--mint) }
+button:focus-visible, summary:focus-visible { outline: 2px solid #fff; outline-offset: 3px }
+.description, .timeline small, footer { color: var(--muted) }
+.description { font-size: .95rem; line-height: 1.45 }
+.result { background: var(--panel); border: 1px solid var(--rule); border-radius: .65rem; padding: 1rem }
+.result-head { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: .5rem; border-bottom: 1px solid var(--rule); padding-bottom: .7rem }
+.result-head > * { margin: 0 }
+#status { color: var(--coal); background: var(--mint); font-size: .78rem; padding: .18rem .45rem; border-radius: 2rem; margin-left: .3rem }
+dl { margin: .8rem 0 0; gap: .7rem }
+dt { color: var(--muted); font-size: .78rem }
+dd { font-size: 1.55rem; margin: 0; font-weight: 700 }
+.timeline { list-style: none; margin: 0 0 1rem; padding: 0; border-top: 1px solid var(--rule) }
+.timeline li { border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 6rem 1fr; gap: .6rem; padding: .65rem 0; align-items: start }
+.timeline small { display: block; margin-top: .18rem }
+.tag { font-size: .74rem; text-transform: uppercase; color: var(--mint); padding-top: .15rem }
+.tag-retry, .tag-duplicate { color: var(--amber) }
+.tag-rejected, .tag-failed { color: var(--rose) }
+details { background: var(--panel); border: 1px solid var(--rule); padding: .65rem .8rem; border-radius: .55rem }
+summary { cursor: pointer }
+pre { max-width: 100%; overflow: auto; color: var(--mint) }
+footer { border-top: 1px solid var(--rule); padding-top: 1rem; font-size: .76rem; line-height: 1.4 }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+@media (max-width: 38rem) { main { padding-top: 2rem } .choices, dl { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+</style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow"><span aria-hidden="true">▰</span> ORDERFLOW / INTEGRATION REPLAY</p>
+      <h1>One order.<br>Four delivery scenarios.</h1>
+      <p>Watch a simulated order integration handle duplicate events, failed writes and messages that arrive in the wrong order.</p>
+      <p class="boundary">OFFLINE DEMO · SYNTHETIC DATA · NO ACCOUNT</p>
+    </header>
+    <section aria-labelledby="scenario-heading">
+      <h2 id="scenario-heading">01 / Choose a scenario</h2>
+      <div id="scenarios" class="choices" aria-label="Select a scenario"></div>
+      <p id="description" class="description"></p>
+    </section>
+    <section aria-labelledby="result-heading" class="result">
+      <div class="result-head">
+        <h2 id="result-heading">02 / Order outcome</h2>
+        <p><code id="order"></code> <strong id="status"></strong></p>
+      </div>
+      <dl id="metrics"></dl>
+      <p id="announcement" class="sr-only" aria-live="polite"></p>
+    </section>
+    <section aria-labelledby="timeline-heading">
+      <h2 id="timeline-heading">03 / Event timeline</h2>
+      <ol id="timeline" class="timeline"></ol>
+      <details>
+        <summary>Inspect the synthetic input</summary>
+        <pre id="payload"></pre>
+      </details>
+    </section>
+    <footer>Reset on each replay. All state lives in browser memory. No real API, payments or customer data.</footer>
+    <noscript>Enable JavaScript to run the offline simulation.</noscript>
+  </main>
+<script>
+(function (root, factory) {
+  "use strict";
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.OrderFlow = factory();
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+  const ORDER = "ORD-1042";
+  const transitions = { created: "confirmed", confirmed: "fulfilled", fulfilled: null };
+  const maxAttempts = 3;
+  const event = (id, status, extra) => Object.assign({ id, orderId: ORDER, status }, extra);
+  const happy = event("evt-101", "confirmed");
+  const SCENARIOS = Object.freeze({
+    happy: Object.freeze({ label: "Normal delivery", description: "A confirmation moves one order to the next valid state.", events: Object.freeze([Object.freeze(happy)]) }),
+    duplicate: Object.freeze({ label: "Duplicate event", description: "The same event arrives twice. Only one order update is applied.", events: Object.freeze([happy, happy]) }),
+    retry: Object.freeze({ label: "Temporary failure", description: "The first write fails; retry applies the update with the same event ID.", events: Object.freeze([Object.freeze(event("evt-102", "confirmed", { failWrites: 1 }))]) }),
+    invalid: Object.freeze({ label: "Out-of-order status", description: "A fulfillment arrives before confirmation. The order stays created.", events: Object.freeze([Object.freeze(event("evt-103", "fulfilled"))]) })
+  });
+  const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+
+  function replay(events) {
+    let status = "created";
+    const seen = new Map(), timeline = [];
+    let updates = 0, duplicates = 0, retries = 0, rejected = 0, attempts = 0;
+    const add = (kind, id, summary, attempt = null) =>
+      timeline.push({ step: timeline.length + 1, kind, id, summary, attempt, status });
+
+    for (const data of events) {
+      const id = typeof data?.id === "string" && /^[a-z0-9-]{1,48}$/.test(data.id) ? data.id : "(invalid ID)";
+      add("received", id, "Event received");
+      if (id === "(invalid ID)" || data.orderId !== ORDER || !own(transitions, data.status)) {
+        rejected++; add("rejected", id, "Rejected: invalid event, order, or status"); continue;
+      }
+      if (seen.has(id)) {
+        if (seen.get(id) === data.status) {
+          duplicates++; add("duplicate", id, "Ignored: event ID already applied");
+        } else {
+          rejected++; add("rejected", id, "Rejected: event ID reused for a different status");
+        }
+        continue;
+      }
+      if (transitions[status] !== data.status) {
+        rejected++;
+        add("rejected", id, "Rejected: " + status + " → " + data.status + " is not allowed");
+        continue;
+      }
+      const failWrites = Number.isSafeInteger(data.failWrites) && data.failWrites >= 0 ? data.failWrites : 0;
+      for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        attempts++;
+        if (attempt <= failWrites) {
+          add("failed", id, "Simulated write failed", attempt);
+          if (attempt === maxAttempts) {
+            rejected++; add("rejected", id, "Stopped: retry limit reached", attempt);
+          } else {
+            retries++; add("retry", id, "Retrying with the same event ID", attempt + 1);
+          }
+          continue;
+        }
+        status = data.status;
+        seen.set(id, status);
+        updates++;
+        add("applied", id, "Status updated to " + status, attempt);
+        break;
+      }
+    }
+    return { orderId: ORDER, status, updates, duplicates, retries, rejected, attempts, timeline };
+  }
+  return { ORDER, SCENARIOS, replay };
+});
+
+</script>
+<script>
+"use strict";
+(() => {
+  const { SCENARIOS, replay } = globalThis.OrderFlow;
+  const get = id => document.getElementById(id);
+  const metrics = [["updates", "Applied updates"], ["duplicates", "Duplicates skipped"], ["retries", "Retry attempts"], ["rejected", "Rejected events"]];
+  const buttons = [];
+  function make(tag, label, cls) {
+    const node = document.createElement(tag);
+    if (label !== undefined) node.textContent = label;
+    if (cls) node.className = cls;
+    return node;
+  }
+  function show(key) {
+    const example = SCENARIOS[key], result = replay(example.events);
+    for (const [id, button] of buttons) button.setAttribute("aria-pressed", String(id === key));
+    get("description").textContent = example.description;
+    get("order").textContent = result.orderId;
+    get("status").textContent = result.status;
+    get("announcement").textContent = example.label + ". Order " + result.status + ". " + result.updates + " applied, " + result.duplicates + " duplicates, " + result.retries + " retries, " + result.rejected + " rejected.";
+    get("metrics").replaceChildren(...metrics.map(([property, label]) => {
+      const metric = make("div");
+      metric.append(make("dt", label), make("dd", result[property]));
+      return metric;
+    }));
+    get("timeline").replaceChildren(...result.timeline.map(entry => {
+      const item = make("li"), caption = make("span", entry.kind, "tag tag-" + entry.kind);
+      const annotation = entry.id + (entry.attempt === null ? "" : " · attempt " + entry.attempt) + " · status: " + entry.status;
+      const body = make("div");
+      body.append(make("strong", entry.summary), make("small", annotation));
+      item.append(caption, body);
+      return item;
+    }));
+    get("payload").textContent = JSON.stringify(example.events, null, 2);
+  }
+  for (const [index, [key, scenario]] of Object.entries(SCENARIOS).entries()) {
+    const button = make("button");
+    button.type = "button";
+    button.dataset.scenario = key;
+    button.append(make("small", "0" + (index + 1)), make("span", scenario.label));
+    button.onclick = () => show(key);
+    buttons.push([key, button]);
+    get("scenarios").append(button);
+  }
+  show("happy");
+})();
+
+</script>
+</body>
+</html>
