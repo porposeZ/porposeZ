@@ -8,6 +8,8 @@ I build tools for support teams and web applications that handle orders, invento
 
 ## AI Support
 
+[Try the synthetic ticket demo](https://raw.githack.com/porposeZ/ai-support-workspace/d3fa0c45b10681466c46370d6a4f8af33de38087/demo/index.html) · [Python implementation and regression tests](https://github.com/porposeZ/ai-support-workspace/tree/main/demo)
+
 A retrieval-augmented assistant for support engineers. A Python collector reads ticket threads through the Omnidesk REST API and stores them in SQLite. Resolved cases supply the material for knowledge cards. Each card records when a fix applies, what the operator can do, and which conversation supports it.
 
 **Retrieval.** The application routes the ticket to a product, then searches a read-only SQLite index of approved cards. Matching uses terms from the message, error codes, and software versions. Product-specific rules narrow the candidates further: if the customer has already supplied a support ID, a card asking for that ID is ineligible.
