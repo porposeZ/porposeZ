@@ -1,30 +1,39 @@
 # Denis Klimovskiy
 
-**AI applications · Automation · API integrations**
+**Applied AI · Backend development · API integrations**
 
-I build software for problems I've worked on firsthand. In technical support, I often had to trace a failed request across a cash register, an inventory system, and a customer's ticket history. That experience led me to build **AI Support**, a tool that helps operators find a proven fix and check where it came from.
+I build tools for support teams and web applications that handle orders, inventory, and payments. My day-to-day work spans Python, TypeScript, SQL, and the details of getting independent systems to agree on what happened to a request.
 
-[Portfolio](https://klimdev.ru) · [Public code](https://github.com/porposeZ/NextJS-site) · [Telegram](https://t.me/porposeZ)
+[Portfolio](https://klimdev.ru) · [Telegram](https://t.me/porposeZ)
 
 ## AI Support
 
-A Python collector reads support conversations from Omnidesk through its REST API and stores them in SQLite. Resolved cases become knowledge cards, each with a symptom, the conditions for applying the fix, and a reference to the original conversation.
+A retrieval-augmented assistant for support engineers. A Python collector reads ticket threads through the Omnidesk REST API and stores them in SQLite. Resolved cases supply the material for knowledge cards. Each card records when a fix applies, what the operator can do, and which conversation supports it.
 
-For a new ticket, the retrieval step looks up approved cards by application, wording, error code, and software version. The OpenAI API receives the matching cards alongside the anonymized ticket. The operator gets a suggested next step and can check the source before replying.
+**Retrieval.** The application routes the ticket to a product, then searches a read-only SQLite index of approved cards. Matching uses terms from the message, error codes, and software versions. Product-specific rules narrow the candidates further: if the customer has already supplied a support ID, a card asking for that ID is ineligible.
 
-**One detail that matters:** two customers can report the same HTTP 405 error but need different replies. If one has already supplied a support ID, the assistant checks what information is still missing before suggesting a follow-up.
+**Model contract.** Each request to the OpenAI Responses API contains the anonymized ticket, the candidate cards, and a JSON Schema built for that request. The schema restricts `card_id` to the retrieved IDs or `null`. The model can select a candidate or leave the field empty. The application resolves the selected ID to its source and assembles the operator note. Regression tests cover similar-looking tickets that require different follow-up questions.
 
-**Pilot scope:** the collector processed **4,031 conversations**. The December 3 checkpoint contained **485 draft cards** and **10 approved cards**.
+## Selected projects
 
-## Selected work
+### Ya Est · Service marketplace
 
-| Project | What you can explore |
-| --- | --- |
-| [Ya Est](https://github.com/porposeZ/NextJS-site) | A service-order prototype with email sign-in, order tracking, and T-Bank payment callbacks. Start with the [application routes](https://github.com/porposeZ/NextJS-site/tree/main/src/app) or the [Prisma schema](https://github.com/porposeZ/NextJS-site/blob/main/prisma/schema.prisma). |
-| [UnionConnect](https://github.com/porposeZ/union-connect-web) | An early support workspace for finding knowledge articles and following customer conversations. Request details use Prisma and SQLite. |
-| [EPOCH](https://epochrussia.store/) | A clothing store built for a client. Customers browse variants and place orders, while the owner manages the catalog and stock. |
-| Content Factory | A personal automation prototype that finds topics, filters duplicates, and sends a shortlist to Telegram for editorial review. Built with the OpenAI Responses API, n8n, and PostgreSQL. |
+Built the order flow in Next.js and TypeScript, with PostgreSQL and Prisma for persistence. An order moves from review through pricing and payment to fulfillment. The schema keeps its current status on the order and records its history in a separate `OrderEvent` model. The T-Bank integration handles payment initialization and callbacks. Email sign-in and customer sessions use NextAuth.
 
-## Working together
+[Repository](https://github.com/porposeZ/NextJS-site) · [Application routes](https://github.com/porposeZ/NextJS-site/tree/main/src/app) · [Database schema](https://github.com/porposeZ/NextJS-site/blob/main/prisma/schema.prisma)
 
-I'm open to remote and hybrid roles, paid internships, and project work in applied AI, automation, and integrations. The quickest way to reach me is [@porposeZ on Telegram](https://t.me/porposeZ).
+### EPOCH · Clothing store
+
+Built a storefront and an admin application for a clothing brand. Customers order a specific product variant. The owner manages variants, stock, and orders from the admin panel. The application uses Next.js, TypeScript, Prisma, and PostgreSQL and runs on a VPS.
+
+[Storefront](https://epochrussia.store/)
+
+### Content Factory · Editorial automation prototype
+
+Built a topic-discovery workflow with n8n and the OpenAI Responses API. It collects sources, filters duplicate topics, and sends a shortlist to Telegram for review. PostgreSQL stores workflow state and script revisions, so the editor can review a revision before recording the voice-over. The workflow also tracks API usage and cost.
+
+## Integrations
+
+I've configured data exchange between Evotor point-of-sale applications, MoySklad, and StoreHouse. When a receipt or order gets stuck, I reproduce the workflow, compare the JSON request and HTTP response with the API contract, and use SQL to check which state was actually persisted.
+
+Open to applied AI, backend, and automation work. [Contact me on Telegram](https://t.me/porposeZ).
