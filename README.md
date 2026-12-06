@@ -20,7 +20,7 @@ A retrieval-augmented assistant for support engineers. A Python collector reads 
 
 Built the order flow in Next.js and TypeScript, with PostgreSQL and Prisma for persistence. An order moves from review through pricing and payment to fulfillment. The schema keeps its current status on the order and records its history in a separate `OrderEvent` model. The T-Bank integration handles payment initialization and callbacks. Email sign-in and customer sessions use NextAuth.
 
-[Repository](https://github.com/porposeZ/NextJS-site) · [Application routes](https://github.com/porposeZ/NextJS-site/tree/main/src/app) · [Database schema](https://github.com/porposeZ/NextJS-site/blob/main/prisma/schema.prisma)
+[Repository](https://github.com/porposeZ/ya-est) · [Application routes](https://github.com/porposeZ/ya-est/tree/main/src/app) · [Database schema](https://github.com/porposeZ/ya-est/blob/main/prisma/schema.prisma)
 
 ### EPOCH · Clothing store
 
