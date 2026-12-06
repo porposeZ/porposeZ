@@ -27,3 +27,7 @@ The replay runs in browser memory with fictional events. It does not expose a li
 - **EPOCH:** storefront and order-management project. Source is private; ask for a walkthrough.
 - **Content Factory:** private editorial automation prototype built around n8n and Telegram review. No public workflow export yet.
 - **Ya Est:** older Next.js order-lifecycle prototype, not a production marketplace. [Source and limitations](https://github.com/porposeZ/ya-est).
+
+## Reusable workflows
+
+[AI-assisted engineering workflows](./ai-workflows): API triage, regression review and synthetic test data. Each includes a fictional example and a self-check. These are review checklists, not executable plugins.
