@@ -8,17 +8,19 @@ I troubleshoot API integrations and build tools that make support workflows easi
 
 ## Try two demos
 
+[Open the demo hub](https://klimdev-demos.c4200098.chatgpt.site)
+
 ### 1. AI Support · Ticket triage
 Two tickets have the same HTTP error. When the second already includes the terminal ID, the assistant asks only for the failure time. If no approved instruction matches, it leaves the case for an operator.
 
-[Open interactive demo](https://raw.githack.com/porposeZ/porposeZ/6e5b7c4ea9d0c2da7dc5ac161d1559cfff9184b1/ai-support-demo/index.html) · [Python, test cases and run instructions](./ai-support-demo)
+[Open interactive demo](https://klimdev-demos.c4200098.chatgpt.site/ai-support) · [Python, test cases and run instructions](./ai-support-demo)
 
 The browser runs offline on synthetic tickets. Real model selection is an optional CLI step using your own key. No work data or customer records are included in this demo.
 
 ### 2. OrderFlow · Integration replay
 Send a simulated order event twice, retry a failed write, or replay a status delivered out of order. See exactly which writes were applied and why the rest were rejected.
 
-[Open interactive demo](https://raw.githack.com/porposeZ/porposeZ/6e5b7c4ea9d0c2da7dc5ac161d1559cfff9184b1/orderflow/preview.html) · [JavaScript engine, tests and run instructions](./orderflow)
+[Open interactive demo](https://klimdev-demos.c4200098.chatgpt.site/orderflow) · [JavaScript engine, tests and run instructions](./orderflow)
 
 The replay runs in browser memory with fictional events. It does not expose a live webhook or process real orders.
 

@@ -2,7 +2,7 @@
 
 Two checkout tickets show the same HTTP error. The second already includes the terminal ID, so the next question asks for the failure time instead of repeating the request. If no approved card matches, the case stays with the operator.
 
-**[Download the offline preview](https://raw.githubusercontent.com/porposeZ/porposeZ/main/ai-support-demo/index.html)** · [Python implementation](support.py) · [Regression tests](test_support.py)
+**[Open the interactive demo](https://klimdev-demos.c4200098.chatgpt.site/ai-support)** · **[Download the offline preview](https://raw.githubusercontent.com/porposeZ/porposeZ/main/ai-support-demo/index.html)** · [Python implementation](support.py) · [Regression tests](test_support.py)
 
 | Browser scenario | Expected result |
 | --- | --- |

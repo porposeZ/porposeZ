@@ -4,6 +4,8 @@ A compact offline demo for an API integration. It shows what happens after an or
 
 ## Run the demo
 
+**[Open the interactive demo](https://klimdev-demos.c4200098.chatgpt.site/orderflow)** · **[Download the standalone offline HTML](https://raw.githubusercontent.com/porposeZ/porposeZ/main/orderflow/preview.html)**. Open the downloaded `preview.html` in a browser without any other files.
+
 Open **index.html** in a browser with the three companion files alongside it. No build, installer, server, login, API key, or network access is required.
 
 | Scenario | What to verify |
