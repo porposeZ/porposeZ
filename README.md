@@ -11,7 +11,7 @@ I troubleshoot API integrations and build tools that make support workflows easi
 ### My Space Planner
 A self-hosted workspace for tasks, calendar events, reminders, and files. Run your own instance without connecting external services; integrations are optional.
 
-[Source and setup](https://github.com/porposeZ/my-space-planner) · [Download source ZIP](https://github.com/porposeZ/my-space-planner/archive/c91de17f1b7aa65e811016414ac8f160e2295e11.zip) · MIT license
+[Source and setup](https://github.com/porposeZ/my-space-planner) · [Download source ZIP](https://github.com/porposeZ/my-space-planner/archive/8f74454c68e1727fa9a322bd37dbdd5203a205fb.zip) · MIT license
 
 ## Try two demos
 
