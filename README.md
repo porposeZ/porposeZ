@@ -6,6 +6,13 @@ I troubleshoot API integrations and build tools that make support workflows easi
 
 [Portfolio](https://klimdev.ru) · [Telegram](https://t.me/porposeZ)
 
+## Featured project
+
+### My Space Planner
+A self-hosted workspace for tasks, calendar events, reminders, and files. Run your own instance without connecting external services; integrations are optional.
+
+[Source and setup](https://github.com/porposeZ/my-space-planner) · [Download source ZIP](https://github.com/porposeZ/my-space-planner/archive/c91de17f1b7aa65e811016414ac8f160e2295e11.zip) · MIT license
+
 ## Try two demos
 
 [Open the demo hub](https://klimdev-demos.c4200098.chatgpt.site)
